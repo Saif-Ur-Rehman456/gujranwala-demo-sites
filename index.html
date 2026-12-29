@@ -1,316 +1,654 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Noor Studio — Hair, Skin and Bridal · Gujranwala</title>
-<meta name="description" content="Bridal makeup, hair colour, cuts and skin care in Gujranwala. Fixed prices and a chair on time.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#0c0a08;
-  --ink-2:#14110d;
-  --cream:#f2ebdf;
-  --muted:#a89a86;
-  --copper:#d9a05b;
-  --line:rgba(242,235,223,.14);
-  --serif:"Fraunces",Georgia,serif;
-  --sans:"Inter",system-ui,sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-img{display:block;width:100%;height:100%;object-fit:cover}
-.wrap{width:min(1360px,92vw);margin:0 auto}
-.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noor Studio — Hair, Skin &amp; Bridal in Gujranwala</title>
+  <meta name="description" content="Noor Studio is a hair, skin and bridal studio on Satpura Road, Gujranwala. Explore the service menu, prices and lookbook, then call 0300 000 0000 to book.">
+  <meta name="theme-color" content="#F3EDE1">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Noor Studio — Hair, Skin &amp; Bridal in Gujranwala">
+  <meta property="og:description" content="A quiet studio for hair, skin and bridal artistry on Satpura Road, Gujranwala.">
+  <meta property="og:image" content="https://images.pexels.com/photos/30780345/pexels-photo-30780345.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234B1422'/%3E%3Cg fill='none' stroke='%23D9BC8C' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M32 10c4 8 4 14 0 22-4-8-4-14 0-22Z'/%3E%3Cpath d='M32 10c4 8 4 14 0 22-4-8-4-14 0-22Z' transform='rotate(45 32 32)'/%3E%3Cpath d='M32 10c4 8 4 14 0 22-4-8-4-14 0-22Z' transform='rotate(90 32 32)'/%3E%3Cpath d='M32 10c4 8 4 14 0 22-4-8-4-14 0-22Z' transform='rotate(135 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23D9BC8C'/%3E%3C/svg%3E">
 
-/* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:22px 0;transition:padding .4s ease,background .4s ease}
-.nav.scrolled{padding:12px 0;background:rgba(12,10,8,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.04em;display:flex;align-items:baseline;gap:8px}
-.logo small{font-family:var(--sans);font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.nav-links{display:flex;gap:34px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.nav-links a{transition:color .3s}
-.nav-links a:hover{color:var(--cream)}
-.nav-cta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:12px 22px;border:1px solid var(--line);border-radius:999px;transition:.35s}
-.nav-cta:hover{background:var(--cream);color:var(--ink)}
-
-/* hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding:150px 0 90px;position:relative}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center}
-.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--copper);display:flex;align-items:center;gap:14px;margin-bottom:34px}
-.eyebrow::before{content:"";width:42px;height:1px;background:var(--copper)}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,7.6vw,112px);line-height:.98;letter-spacing:-.025em}
-h1 em{font-style:italic;color:var(--copper);font-weight:300}
-.line{overflow:hidden;display:block}
-.line span{display:block;will-change:transform}
-.lead{margin:34px 0 44px;max-width:44ch;color:var(--muted);font-size:17px}
-.hero-act{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--cream);color:var(--ink);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:18px 34px;border-radius:999px;transition:transform .35s ease,background .35s}
-.btn:hover{transform:translateY(-2px);background:var(--copper)}
-.link{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:5px;transition:.3s}
-.link:hover{color:var(--cream);border-color:var(--cream)}
-.hero-pic{position:relative;aspect-ratio:4/5;border-radius:200px 200px 24px 24px;overflow:hidden;will-change:transform}
-.hero-pic img{transform:scale(1.18);will-change:transform}
-.hero-badge{position:absolute;left:-26px;bottom:38px;background:var(--ink-2);border:1px solid var(--line);border-radius:18px;padding:18px 22px;z-index:2;backdrop-filter:blur(8px)}
-.hero-badge b{font-family:var(--serif);font-size:30px;font-weight:500;display:block;line-height:1}
-.hero-badge span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-
-/* marquee */
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;overflow:hidden;display:flex}
-.marquee-track{display:flex;gap:28px;white-space:nowrap;animation:slide 34s linear infinite;padding-right:28px}
-.marquee span{font-family:var(--serif);font-size:clamp(22px,3vw,38px);font-weight:300;letter-spacing:.02em;display:flex;align-items:center;gap:28px;color:var(--cream)}
-.marquee span i{color:var(--copper);font-style:normal;font-size:.55em}
-@keyframes slide{to{transform:translateX(-100%)}}
-
-/* sections */
-section{padding:140px 0;position:relative}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:70px;flex-wrap:wrap}
-.sec-label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--copper);margin-bottom:20px}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,76px);line-height:1.02;letter-spacing:-.02em;max-width:16ch}
-h2 em{font-style:italic;color:var(--copper);font-weight:300}
-.sec-note{color:var(--muted);max-width:36ch;font-size:15px}
-
-/* services */
-.svc{border-top:1px solid var(--line)}
-.svc:last-child{border-bottom:1px solid var(--line)}
-.svc-row{display:grid;grid-template-columns:70px 1.3fr 1.4fr auto;gap:28px;align-items:center;padding:34px 0;transition:padding .4s ease,color .3s;cursor:pointer}
-.svc-row:hover{padding:44px 0 44px 14px}
-.svc-num{font-size:11px;letter-spacing:.2em;color:var(--muted)}
-.svc-name{font-family:var(--serif);font-size:clamp(24px,3vw,42px);font-weight:400;letter-spacing:-.01em;transition:color .3s}
-.svc-row:hover .svc-name{color:var(--copper)}
-.svc-desc{color:var(--muted);font-size:14px;max-width:38ch}
-.svc-price{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);white-space:nowrap}
-.peek{position:fixed;top:0;left:0;width:250px;height:310px;border-radius:18px;overflow:hidden;pointer-events:none;z-index:60;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
-.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-
-/* story */
-.story{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
-.story-pic{aspect-ratio:4/5;border-radius:20px;overflow:hidden;position:relative}
-.story-pic img{transform:scale(1.15);will-change:transform}
-.story-copy p{color:var(--muted);font-size:17px;max-width:44ch;margin-bottom:22px}
-.story-copy h2{margin-bottom:32px}
-.stats{display:flex;gap:48px;margin-top:44px;border-top:1px solid var(--line);padding-top:34px;flex-wrap:wrap}
-.stat b{font-family:var(--serif);font-size:46px;font-weight:400;line-height:1;display:block}
-.stat span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:8px;display:block}
-
-/* work */
-.work-head{padding-bottom:50px}
-.work-track{display:flex;gap:26px;width:max-content;padding:0 4vw}
-.work-item{position:relative;width:34vw;aspect-ratio:4/5;border-radius:20px;overflow:hidden;flex:0 0 auto}
-.work-item:nth-child(even){transform:translateY(60px)}
-.work-item img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.work-item:hover img{transform:scale(1.06)}
-.work-cap{position:absolute;left:22px;bottom:20px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;background:rgba(12,10,8,.55);backdrop-filter:blur(8px);padding:9px 14px;border-radius:999px;border:1px solid var(--line)}
-
-/* quote */
-.quote{text-align:center;padding:150px 0}
-.quote blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.4vw,62px);line-height:1.15;letter-spacing:-.01em;max-width:22ch;margin:0 auto}
-.quote blockquote em{font-style:italic;color:var(--copper)}
-.quote cite{display:block;margin-top:38px;font-style:normal;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
-
-/* visit */
-.visit{display:grid;grid-template-columns:1.2fr .8fr;gap:6vw;align-items:end}
-.visit h2{margin-bottom:26px}
-.visit-note{color:var(--muted);max-width:40ch}
-.visit-card{border:1px solid var(--line);border-radius:22px;padding:34px;background:var(--ink-2)}
-.vrow{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
-.vrow:last-of-type{border:0}
-.vrow span{color:var(--muted);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
-.vrow b{font-weight:400;text-align:right}
-.visit-card .btn{margin-top:22px;width:100%;text-align:center}
-
-footer{padding:50px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;letter-spacing:.06em}
-.foot a{border-bottom:1px solid var(--line)}
-
-.reveal{opacity:0;transform:translateY(34px)}
-
-@media(max-width:980px){
-  .nav-links{display:none}
-  .hero{padding:130px 0 60px}
-  .hero-grid,.story,.visit{grid-template-columns:1fr;gap:44px}
-  .hero-pic{aspect-ratio:4/5;border-radius:160px 160px 20px 20px;max-height:70vh}
-  .hero-badge{left:14px;bottom:18px}
-  .svc-row{grid-template-columns:44px 1fr auto;gap:16px;padding:24px 0}
-  .svc-desc{display:none}
-  .peek{display:none}
-  .work-track{width:auto;overflow-x:auto;padding:0 4vw 30px;scroll-snap-type:x mandatory}
-  .work-item{width:78vw;scroll-snap-align:center}
-  .work-item:nth-child(even){transform:none}
-  section{padding:90px 0}
-  .stats{gap:32px}
-}
-</style>
+  <link rel="preconnect" href="https://images.pexels.com">
+  <link rel="preload" href="assets/fonts/BodoniModa-400_600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/BodoniModa-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Manrope-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image"
+        href="https://images.pexels.com/photos/30780345/pexels-photo-30780345.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960"
+        imagesrcset="https://images.pexels.com/photos/30780345/pexels-photo-30780345.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/30780345/pexels-photo-30780345.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720 720w, https://images.pexels.com/photos/30780345/pexels-photo-30780345.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/30780345/pexels-photo-30780345.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280 1280w, https://images.pexels.com/photos/30780345/pexels-photo-30780345.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w"
+        imagesizes="(max-width: 639px) 92vw, (max-width: 1023px) 68vw, 34vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('will-animate');
+    }
+    window.setTimeout(function () {
+      if (!window.gsap || !window.ScrollTrigger) document.documentElement.classList.remove('will-animate');
+    }, 2200);
+  </script>
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Noor Studio",
+    "description": "Hair, skin and bridal studio in Gujranwala. Sample page with placeholder details.",
+    "telephone": "+92-300-000-0000",
+    "priceRange": "PKR 2,500–18,000+",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Satpura Road",
+      "addressLocality": "Gujranwala",
+      "addressRegion": "Punjab",
+      "addressCountry": "PK"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"], "opens": "11:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "14:00", "closes": "21:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "21:00" }
+    ]
+  }
+  </script>
 </head>
 <body>
-<div class="grain"></div>
 
-<header class="nav" id="nav"><div class="wrap nav-in">
-  <a class="logo" href="#top">Noor<small>Studio</small></a>
-  <nav class="nav-links"><a href="#services">Menu</a><a href="#work">Work</a><a href="#story">Studio</a><a href="#visit">Visit</a></nav>
-  <a class="nav-cta" href="tel:03000000000">Book a seat</a>
-</div></header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<main id="top">
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">Gujranwala · Hair, Skin and Bridal</p>
-      <h1>
-        <span class="line"><span>Hair people</span></span>
-        <span class="line"><span>turn to <em>look at.</em></span></span>
-      </h1>
-      <p class="lead">Bridal makeup, colour, cuts and skin care under one roof. Fixed prices before we start, and a chair ready at your time.</p>
-      <div class="hero-act">
-        <a class="btn" href="#visit">Book an appointment</a>
-        <a class="link" href="#services">See the menu</a>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-flower" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 3.5c3.4 6.4 3.4 11.2 0 16.5-3.4-5.3-3.4-10.1 0-16.5Z"/>
+        <path d="M20 3.5c3.4 6.4 3.4 11.2 0 16.5-3.4-5.3-3.4-10.1 0-16.5Z" transform="rotate(45 20 20)"/>
+        <path d="M20 3.5c3.4 6.4 3.4 11.2 0 16.5-3.4-5.3-3.4-10.1 0-16.5Z" transform="rotate(90 20 20)"/>
+        <path d="M20 3.5c3.4 6.4 3.4 11.2 0 16.5-3.4-5.3-3.4-10.1 0-16.5Z" transform="rotate(135 20 20)"/>
+        <path d="M20 3.5c3.4 6.4 3.4 11.2 0 16.5-3.4-5.3-3.4-10.1 0-16.5Z" transform="rotate(180 20 20)"/>
+        <path d="M20 3.5c3.4 6.4 3.4 11.2 0 16.5-3.4-5.3-3.4-10.1 0-16.5Z" transform="rotate(225 20 20)"/>
+        <path d="M20 3.5c3.4 6.4 3.4 11.2 0 16.5-3.4-5.3-3.4-10.1 0-16.5Z" transform="rotate(270 20 20)"/>
+        <path d="M20 3.5c3.4 6.4 3.4 11.2 0 16.5-3.4-5.3-3.4-10.1 0-16.5Z" transform="rotate(315 20 20)"/>
+        <circle cx="20" cy="20" r="2" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 4v15m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M12 20V5m0 0 6 6m-6-6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path d="M6.6 3.8 9.3 7.9c.2.3.2.7-.1 1L7.8 10.4c1.2 2.6 3.2 4.6 5.8 5.8l1.5-1.4c.3-.3.7-.3 1-.1l4.1 2.7c.4.3.5.8.3 1.2l-1.3 2.2c-.3.5-.9.8-1.5.7C10.5 20.4 3.6 13.5 2.5 6.2c-.1-.6.2-1.2.7-1.5l2.2-1.3c.4-.2.9-.1 1.2.3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="#top" aria-label="Noor Studio, back to top">
+        <svg class="logo__mark" aria-hidden="true"><use href="#i-flower"/></svg>
+        <span class="logo__text">Noor <em>Studio</em></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#studio">Studio</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#visit">Visit</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="header-cta" href="#visit">Book<span class="header-cta__long">&nbsp;a visit</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
-    <figure class="hero-pic" id="heroPic">
-      <img src="https://images.pexels.com/photos/18367697/pexels-photo-18367697.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Client with long styled hair after a salon visit">
-    </figure>
-  </div>
-  <div class="wrap"><div class="hero-badge"><b>4.9</b><span>Rated by 380 clients</span></div></div>
-</section>
+  </header>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" id="m1"><span>Bridal makeup <i>✦</i> Hair colour <i>✦</i> Keratin <i>✦</i> Facials <i>✦</i> Nails <i>✦</i> Party looks <i>✦</i></span></div>
-  <div class="marquee-track" id="m2"><span>Bridal makeup <i>✦</i> Hair colour <i>✦</i> Keratin <i>✦</i> Facials <i>✦</i> Nails <i>✦</i> Party looks <i>✦</i></span></div>
-</div>
-
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="sec-label reveal">01 — The menu</p><h2 class="reveal">Good work, <em>clear prices.</em></h2></div>
-      <p class="sec-note reveal">Every price is agreed before we pick up a tool. What you hear is what you pay at the counter.</p>
+  <div class="menu" id="mobile-menu" aria-hidden="true" inert>
+    <nav class="menu__nav" aria-label="Mobile">
+      <a href="#services" style="--i:0"><span>01</span>Services</a>
+      <a href="#studio" style="--i:1"><span>02</span>Studio</a>
+      <a href="#lookbook" style="--i:2"><span>03</span>Lookbook</a>
+      <a href="#visit" style="--i:3"><span>04</span>Visit</a>
+    </nav>
+    <div class="menu__foot">
+      <p class="menu__label">Call the studio</p>
+      <a class="menu__phone" href="tel:+923000000000">0300 000 0000</a>
+      <p class="menu__address">Satpura Road, Gujranwala<br>Tue – Sun · By appointment</p>
     </div>
-    <div id="svcList">
-      <div class="svc reveal"><div class="svc-row" data-img="https://images.pexels.com/photos/20046793/pexels-photo-20046793.jpeg?auto=compress&cs=tinysrgb&w=900"><div class="svc-num">01</div><div class="svc-name">Bridal makeup</div><div class="svc-desc">Full bridal look with hair, dupatta setting and a touch up kit.</div><div class="svc-price">From Rs 25,000</div></div></div>
-      <div class="svc reveal"><div class="svc-row" data-img="https://images.pexels.com/photos/3993320/pexels-photo-3993320.jpeg?auto=compress&cs=tinysrgb&w=900"><div class="svc-num">02</div><div class="svc-name">Hair colour</div><div class="svc-desc">Global colour, highlights and root touch, with a strand test first.</div><div class="svc-price">From Rs 6,500</div></div></div>
-      <div class="svc reveal"><div class="svc-row" data-img="https://images.pexels.com/photos/18367697/pexels-photo-18367697.jpeg?auto=compress&cs=tinysrgb&w=900"><div class="svc-num">03</div><div class="svc-name">Cut and finish</div><div class="svc-desc">Cut, blow dry, curls or a sleek straight finish for any day.</div><div class="svc-price">From Rs 2,500</div></div></div>
-      <div class="svc reveal"><div class="svc-row" data-img="https://images.pexels.com/photos/8468143/pexels-photo-8468143.jpeg?auto=compress&cs=tinysrgb&w=900"><div class="svc-num">04</div><div class="svc-name">Facials and skin</div><div class="svc-desc">Deep clean, glow and hydrating facials with honest skin advice.</div><div class="svc-price">From Rs 3,500</div></div></div>
-      <div class="svc reveal"><div class="svc-row" data-img="https://images.pexels.com/photos/16041439/pexels-photo-16041439.jpeg?auto=compress&cs=tinysrgb&w=900"><div class="svc-num">05</div><div class="svc-name">Nails</div><div class="svc-desc">Shape, buff and polish. Extensions on request.</div><div class="svc-price">From Rs 1,500</div></div></div>
-      <div class="svc reveal"><div class="svc-row" data-img="https://images.pexels.com/photos/29189945/pexels-photo-29189945.jpeg?auto=compress&cs=tinysrgb&w=900"><div class="svc-num">06</div><div class="svc-name">Nikkah and party looks</div><div class="svc-desc">Soft or bold looks for mehndi, dholki and walima nights.</div><div class="svc-price">From Rs 6,000</div></div></div>
-    </div>
+    <svg class="menu__flower" aria-hidden="true"><use href="#i-flower"/></svg>
   </div>
-</section>
-<div class="peek" id="peek"><img alt=""></div>
 
-<section id="story">
-  <div class="wrap story">
-    <div class="story-pic reveal"><img id="storyImg" src="https://images.pexels.com/photos/3993320/pexels-photo-3993320.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Stylist working on a client's hair in the studio"></div>
-    <div class="story-copy">
-      <p class="sec-label reveal">02 — The studio</p>
-      <h2 class="reveal">We take <em>our time.</em></h2>
-      <p class="reveal">One client at a time, proper lighting, and tools that are cleaned before every seat. We ask about your event and your comfort first. Your choice of style always wins.</p>
-      <p class="reveal">Walk in for a trim or book months ahead for a wedding. Either way, you get the same attention and the same honest price.</p>
-      <div class="stats reveal">
-        <div class="stat"><b>8</b><span>Years in Gujranwala</span></div>
-        <div class="stat"><b>10k+</b><span>Seats done</span></div>
-        <div class="stat"><b>4.9</b><span>Google rating</span></div>
+  <main id="main">
+
+    <!-- ─────────────────────────  HERO  ───────────────────────── -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="eyebrow hero__eyebrow" data-hero="fade">Gujranwala <span aria-hidden="true">·</span> Hair, Skin &amp; Bridal</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="line hero__line"><span>Noor</span></span>
+          <span class="line hero__line hero__line--two"><span><em>Studio</em><svg class="hero__flower" aria-hidden="true"><use href="#i-flower"/></svg></span></span>
+        </h1>
+        <p class="hero__lede" data-hero="fade">A quiet studio for hair, skin and bridal artistry — made for the days you will remember.</p>
+        <div class="hero__actions" data-hero="fade">
+          <a class="btn btn--fill" href="#services">Explore the menu <svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+          <a class="btn btn--outline" href="tel:+923000000000"><svg aria-hidden="true"><use href="#i-phone"/></svg> 0300 000 0000</a>
+        </div>
+      </div>
+
+      <div class="hero__media">
+        <div class="hero__stage">
+          <div class="hero__disc" data-hero="disc" aria-hidden="true"></div>
+          <figure class="hero__figure">
+            <img src="https://images.pexels.com/photos/30780345/pexels-photo-30780345.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200"
+                 srcset="https://images.pexels.com/photos/30780345/pexels-photo-30780345.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/30780345/pexels-photo-30780345.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720 720w, https://images.pexels.com/photos/30780345/pexels-photo-30780345.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/30780345/pexels-photo-30780345.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280 1280w, https://images.pexels.com/photos/30780345/pexels-photo-30780345.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w"
+                 sizes="(max-width: 639px) 92vw, (max-width: 1023px) 68vw, 34vw"
+                 width="1600" height="2400" fetchpriority="high" decoding="async"
+                 alt="South Asian bride in a gold-embroidered beige lehenga and traditional gold jewellery, seated against an ivory backdrop">
+          </figure>
+          <div class="hero__seal" data-hero="seal" aria-hidden="true">
+            <svg class="seal__ring" viewBox="0 0 120 120">
+              <defs><path id="seal-path" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
+              <text><textPath href="#seal-path" startOffset="0">NOOR STUDIO · HAIR · SKIN · BRIDAL · </textPath></text>
+            </svg>
+            <svg class="seal__flower"><use href="#i-flower"/></svg>
+          </div>
+        </div>
+        <p class="hero__caption" aria-hidden="true">Look 01 <span>—</span> The bridal edit</p>
+      </div>
+
+      <div class="hero__foot">
+        <p class="hero__meta"><span>Visit</span> Satpura Road, Gujranwala</p>
+        <p class="hero__meta hero__meta--mid"><span>Hours</span> Tue – Sun, by appointment</p>
+        <a class="hero__scroll" href="#services"><span class="hero__scroll-line" aria-hidden="true"></span> Scroll to explore</a>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────  MARQUEE  ───────────────────────── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>Bridal hair</span><svg><use href="#i-flower"/></svg>
+          <span>Soft glam</span><svg><use href="#i-flower"/></svg>
+          <span>Glass skin</span><svg><use href="#i-flower"/></svg>
+          <span>Nikkah looks</span><svg><use href="#i-flower"/></svg>
+          <span>Mehndi nights</span><svg><use href="#i-flower"/></svg>
+        </div>
+        <div class="marquee__group" data-marquee-clone>
+          <span>Bridal hair</span><svg><use href="#i-flower"/></svg>
+          <span>Soft glam</span><svg><use href="#i-flower"/></svg>
+          <span>Glass skin</span><svg><use href="#i-flower"/></svg>
+          <span>Nikkah looks</span><svg><use href="#i-flower"/></svg>
+          <span>Mehndi nights</span><svg><use href="#i-flower"/></svg>
+        </div>
       </div>
     </div>
-  </div>
-</section>
 
-<section id="work">
-  <div class="wrap work-head">
-    <p class="sec-label reveal">03 — Work</p>
-    <h2 class="reveal">The room does <em>the talking.</em></h2>
-  </div>
-  <div class="work-track" id="workTrack">
-    <div class="work-item"><img src="https://images.pexels.com/photos/20046793/pexels-photo-20046793.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Soft waves styled in the studio"><div class="work-cap">Soft waves</div></div>
-    <div class="work-item"><img src="https://images.pexels.com/photos/16041439/pexels-photo-16041439.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Nail care close up"><div class="work-cap">Nails</div></div>
-    <div class="work-item"><img src="https://images.pexels.com/photos/18367697/pexels-photo-18367697.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Long layered cut and finish"><div class="work-cap">Layers and finish</div></div>
-    <div class="work-item"><img src="https://images.pexels.com/photos/29189945/pexels-photo-29189945.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Client seat inside the studio"><div class="work-cap">Inside the studio</div></div>
-    <div class="work-item"><img src="https://images.pexels.com/photos/8468143/pexels-photo-8468143.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Tools kept ready at every seat"><div class="work-cap">Tools we use</div></div>
-  </div>
-</section>
+    <!-- ─────────────────────────  SERVICES  ───────────────────────── -->
+    <section class="services section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="services__head">
+          <div class="services__headline">
+            <p class="eyebrow" data-reveal>01 — Services &amp; prices</p>
+            <h2 class="h2 lines" id="services-title">
+              <span class="line"><span>The service</span></span>
+              <span class="line"><span><em>menu.</em></span></span>
+            </h2>
+          </div>
+          <div class="services__intro">
+            <p class="lead" data-reveal>From a mid-week trim to the full bridal morning. Every appointment starts with a consultation, so the finish feels like you — only more rested.</p>
+            <p class="services__note" data-reveal>Prices are starting points and may vary with hair length, products and time. Bridal packages are quoted after a complimentary consultation.</p>
+          </div>
+        </div>
 
-<section class="quote">
-  <div class="wrap">
-    <blockquote class="reveal">"Meri shaadi ka poora look teen ghante mein ready tha. Price wahi tha jo pehle bataya. <em>Aur staff bohat polite.</em>"</blockquote>
-    <cite class="reveal">Ayesha K. · Gujranwala</cite>
-  </div>
-</section>
+        <div class="services__grid">
+          <figure class="services__preview" aria-hidden="true">
+            <div class="services__frames">
+              <img class="service-frame is-active" loading="lazy" decoding="async" width="1600" height="2400"
+                   src="https://images.pexels.com/photos/7755460/pexels-photo-7755460.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="">
+              <img class="service-frame" loading="lazy" decoding="async" width="1600" height="2400"
+                   src="https://images.pexels.com/photos/1580274/pexels-photo-1580274.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="" style="object-position:50% 30%">
+              <img class="service-frame" loading="lazy" decoding="async" width="1600" height="1068"
+                   src="https://images.pexels.com/photos/6663368/pexels-photo-6663368.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="" style="object-position:56% 45%">
+              <img class="service-frame" loading="lazy" decoding="async" width="1600" height="1065"
+                   src="https://images.pexels.com/photos/29492668/pexels-photo-29492668.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="" style="object-position:50% 45%">
+              <img class="service-frame" loading="lazy" decoding="async" width="1600" height="2400"
+                   src="https://images.pexels.com/photos/30780472/pexels-photo-30780472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="">
+              <img class="service-frame" loading="lazy" decoding="async" width="1600" height="1067"
+                   src="https://images.pexels.com/photos/11925938/pexels-photo-11925938.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="" style="object-position:50% 50%">
+            </div>
+            <figcaption class="services__caption">
+              <span data-service-caption>01 / Cut &amp; finish</span>
+              <em>Noor Studio</em>
+            </figcaption>
+          </figure>
 
-<section id="visit">
-  <div class="wrap visit">
-    <div>
-      <p class="sec-label reveal">04 — Visit</p>
-      <h2 class="reveal">Book <em>your seat.</em></h2>
-      <p class="visit-note reveal">Tell us your date and the service. We confirm within an hour during opening hours. Wedding dates fill fast in season, so book early.</p>
+          <ol class="services__list">
+            <li class="service is-current" data-service data-caption="01 / Cut &amp; finish">
+              <div class="service__thumb" aria-hidden="true">
+                <img loading="lazy" decoding="async" width="240" height="300" src="https://images.pexels.com/photos/7755460/pexels-photo-7755460.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="">
+              </div>
+              <div class="service__main">
+                <div class="service__top">
+                  <span class="service__num" aria-hidden="true">01</span>
+                  <h3 class="service__title">Signature Cut &amp; Blowdry</h3>
+                </div>
+                <p class="service__desc">Consultation, wash, a cut shaped to your face and a finish that holds its shape.</p>
+                <p class="service__meta">Hair <span aria-hidden="true">·</span> 45–60 min</p>
+              </div>
+              <div class="service__side">
+                <p class="service__price">From <strong>PKR 2,500</strong></p>
+                <a class="service__book" href="#visit" aria-label="Book Signature Cut and Blowdry"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </li>
+
+            <li class="service" data-service data-caption="02 / Hair ritual">
+              <div class="service__thumb" aria-hidden="true">
+                <img loading="lazy" decoding="async" width="240" height="300" src="https://images.pexels.com/photos/1580274/pexels-photo-1580274.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="" style="object-position:50% 30%">
+              </div>
+              <div class="service__main">
+                <div class="service__top">
+                  <span class="service__num" aria-hidden="true">02</span>
+                  <h3 class="service__title">Gloss &amp; Keratin Ritual</h3>
+                </div>
+                <p class="service__desc">A smoothing treatment for softer texture, mirror shine and easier mornings.</p>
+                <p class="service__meta">Hair <span aria-hidden="true">·</span> 2–3 hrs</p>
+              </div>
+              <div class="service__side">
+                <p class="service__price">From <strong>PKR 9,500</strong></p>
+                <a class="service__book" href="#visit" aria-label="Book Gloss and Keratin Ritual"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </li>
+
+            <li class="service" data-service data-caption="03 / Skin ritual">
+              <div class="service__thumb" aria-hidden="true">
+                <img loading="lazy" decoding="async" width="240" height="300" src="https://images.pexels.com/photos/6663368/pexels-photo-6663368.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="" style="object-position:56% 45%">
+              </div>
+              <div class="service__main">
+                <div class="service__top">
+                  <span class="service__num" aria-hidden="true">03</span>
+                  <h3 class="service__title">Noor Radiance Facial</h3>
+                </div>
+                <p class="service__desc">Double cleanse, gentle exfoliation, a pressure-point massage and a glow that sits close to skin.</p>
+                <p class="service__meta">Skin <span aria-hidden="true">·</span> 60 min</p>
+              </div>
+              <div class="service__side">
+                <p class="service__price">From <strong>PKR 4,500</strong></p>
+                <a class="service__book" href="#visit" aria-label="Book Noor Radiance Facial"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </li>
+
+            <li class="service" data-service data-caption="04 / Bridal hair">
+              <div class="service__thumb" aria-hidden="true">
+                <img loading="lazy" decoding="async" width="240" height="300" src="https://images.pexels.com/photos/29492668/pexels-photo-29492668.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="" style="object-position:50% 45%">
+              </div>
+              <div class="service__main">
+                <div class="service__top">
+                  <span class="service__num" aria-hidden="true">04</span>
+                  <h3 class="service__title">Bridal Hair &amp; Veil Styling</h3>
+                </div>
+                <p class="service__desc">A trial-led set, dupatta setting and pinning that stays put through the last photograph.</p>
+                <p class="service__meta">Bridal <span aria-hidden="true">·</span> 2 hrs</p>
+              </div>
+              <div class="service__side">
+                <p class="service__price">From <strong>PKR 12,000</strong></p>
+                <a class="service__book" href="#visit" aria-label="Book Bridal Hair and Veil Styling"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </li>
+
+            <li class="service" data-service data-caption="05 / Bridal makeup">
+              <div class="service__thumb" aria-hidden="true">
+                <img loading="lazy" decoding="async" width="240" height="300" src="https://images.pexels.com/photos/30780472/pexels-photo-30780472.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="">
+              </div>
+              <div class="service__main">
+                <div class="service__top">
+                  <span class="service__num" aria-hidden="true">05</span>
+                  <h3 class="service__title">Signature Bridal Makeup</h3>
+                </div>
+                <p class="service__desc">Skin-first base, custom eyes and a long-wear finish built for your outfit, jewellery and light.</p>
+                <p class="service__meta">Bridal <span aria-hidden="true">·</span> 2.5 hrs</p>
+              </div>
+              <div class="service__side">
+                <p class="service__price">From <strong>PKR 18,000</strong></p>
+                <a class="service__book" href="#visit" aria-label="Book Signature Bridal Makeup"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </li>
+
+            <li class="service" data-service data-caption="06 / Mehndi">
+              <div class="service__thumb" aria-hidden="true">
+                <img loading="lazy" decoding="async" width="240" height="300" src="https://images.pexels.com/photos/11925938/pexels-photo-11925938.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=240" alt="" style="object-position:50% 50%">
+              </div>
+              <div class="service__main">
+                <div class="service__top">
+                  <span class="service__num" aria-hidden="true">06</span>
+                  <h3 class="service__title">Mehndi, Hands &amp; Feet</h3>
+                </div>
+                <p class="service__desc">Fine-line henna in a design we draw around your hands, your outfit and your mood.</p>
+                <p class="service__meta">Bridal <span aria-hidden="true">·</span> 1.5 hrs</p>
+              </div>
+              <div class="service__side">
+                <p class="service__price">From <strong>PKR 3,500</strong></p>
+                <a class="service__book" href="#visit" aria-label="Book Mehndi for hands and feet"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────  STUDIO STORY  ───────────────────────── -->
+    <section class="story section" id="studio" aria-labelledby="story-title">
+      <div class="story__grid container">
+        <div class="story__media">
+          <figure class="story__portrait">
+            <img loading="lazy" decoding="async" width="1600" height="2400"
+                 src="https://images.pexels.com/photos/29538465/pexels-photo-29538465.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200"
+                 srcset="https://images.pexels.com/photos/29538465/pexels-photo-29538465.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600 600w, https://images.pexels.com/photos/29538465/pexels-photo-29538465.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900 900w, https://images.pexels.com/photos/29538465/pexels-photo-29538465.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+                 sizes="(max-width: 1099px) 72vw, 36vw"
+                 alt="South Asian woman in a cream sari smiling in warm daylight, one hand touching her hair" data-parallax="5">
+          </figure>
+          <figure class="story__inset">
+            <img loading="lazy" decoding="async" width="1600" height="1067"
+                 src="https://images.pexels.com/photos/31750721/pexels-photo-31750721.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                 srcset="https://images.pexels.com/photos/31750721/pexels-photo-31750721.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/31750721/pexels-photo-31750721.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800 800w, https://images.pexels.com/photos/31750721/pexels-photo-31750721.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+                 sizes="(max-width: 1099px) 46vw, 22vw"
+                 alt="Bride in a green and gold lehenga standing in a hall with warm wall lights" style="object-position:74% 50%" data-parallax="-5">
+          </figure>
+          <p class="story__caption">Satpura Road, Gujranwala <span>·</span> The studio</p>
+        </div>
+
+        <div class="story__copy">
+          <p class="eyebrow" data-reveal>02 — The studio</p>
+          <h2 class="h2 lines story__title" id="story-title">
+            <span class="line"><span>A quiet room.</span></span>
+            <span class="line"><span>A steady hand.</span></span>
+            <span class="line"><span><em>Your light.</em></span></span>
+          </h2>
+          <p class="story__lead" data-reveal>Noor means light. We opened on Satpura Road with a simple idea: getting ready should feel as good as being ready.</p>
+          <p class="story__text" data-reveal>No crowded floors. No rushed appointments. Just a calm chair, a cup of chai and a team that listens before it begins. Hair, skin and bridal are our whole craft — so we keep the calendar small and the standard high.</p>
+
+          <ul class="story__values" data-reveal-group>
+            <li>
+              <span class="story__value-num" aria-hidden="true">01</span>
+              <div><strong>A small calendar</strong><p>Limited chairs each day, so no one is watching the clock.</p></div>
+            </li>
+            <li>
+              <span class="story__value-num" aria-hidden="true">02</span>
+              <div><strong>Skin first, always</strong><p>Products chosen for your skin and your day — not for a trend.</p></div>
+            </li>
+            <li>
+              <span class="story__value-num" aria-hidden="true">03</span>
+              <div><strong>Trial-led bridal</strong><p>We plan the look together, then refine it until it feels like you.</p></div>
+            </li>
+          </ul>
+
+          <p class="story__sign" data-reveal>The Noor Studio team <svg aria-hidden="true"><use href="#i-flower"/></svg></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────  INTERLUDE  ───────────────────────── -->
+    <section class="interlude" aria-labelledby="interlude-title">
+      <div class="interlude__inner container">
+        <svg class="interlude__flower" aria-hidden="true"><use href="#i-flower"/></svg>
+        <p class="eyebrow eyebrow--light" data-reveal>The Noor look</p>
+        <h2 class="interlude__title lines" id="interlude-title">
+          <span class="line"><span>Not louder.</span></span>
+          <span class="line"><span><em>More you.</em></span></span>
+        </h2>
+        <p class="interlude__text" data-reveal>Skin that still looks like skin. Hair with movement. Makeup that lasts through the last dance.</p>
+      </div>
+      <span class="interlude__ghost" aria-hidden="true">noor</span>
+    </section>
+
+    <!-- ─────────────────────────  LOOKBOOK  ───────────────────────── -->
+    <section class="gallery" id="lookbook" aria-labelledby="lookbook-title">
+      <div class="gallery__viewport">
+        <header class="gallery__head">
+          <div class="gallery__title">
+            <p class="eyebrow" data-reveal>03 — Lookbook</p>
+            <h2 class="h2 lines" id="lookbook-title">
+              <span class="line"><span>The <em>lookbook.</em></span></span>
+            </h2>
+          </div>
+          <p class="gallery__intro" data-reveal>Seven looks from the chair — soft nikkah mornings, deep red details and the quiet drama of a walima night.</p>
+        </header>
+
+        <div class="gallery__scroller" tabindex="0" role="region" aria-label="Lookbook gallery. Scroll sideways to see all seven looks.">
+          <ol class="gallery__track">
+            <li class="look">
+              <figure>
+                <div class="look__media">
+                  <img loading="lazy" decoding="async" width="1600" height="2400"
+                       src="https://images.pexels.com/photos/30795543/pexels-photo-30795543.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900"
+                       srcset="https://images.pexels.com/photos/30795543/pexels-photo-30795543.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/30795543/pexels-photo-30795543.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720 720w, https://images.pexels.com/photos/30795543/pexels-photo-30795543.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/30795543/pexels-photo-30795543.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+                       sizes="(min-width: 1024px) 28vw, (min-width: 640px) 40vw, 68vw"
+                       alt="Close-up of a South Asian bride in a pink lehenga with gold jewellery and a sheer veil">
+                </div>
+                <figcaption><span class="look__num" aria-hidden="true">01</span><span><span class="look__name">The Soft Nikkah</span><span class="look__tag">Bridal · Soft glam</span></span></figcaption>
+              </figure>
+            </li>
+            <li class="look">
+              <figure>
+                <div class="look__media">
+                  <img loading="lazy" decoding="async" width="1600" height="2400"
+                       src="https://images.pexels.com/photos/11711838/pexels-photo-11711838.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900"
+                       srcset="https://images.pexels.com/photos/11711838/pexels-photo-11711838.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/11711838/pexels-photo-11711838.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720 720w, https://images.pexels.com/photos/11711838/pexels-photo-11711838.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/11711838/pexels-photo-11711838.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+                       sizes="(min-width: 1024px) 28vw, (min-width: 640px) 40vw, 68vw"
+                       alt="South Asian bride in a teal and gold lehenga with a sheer veil and gold jewellery">
+                </div>
+                <figcaption><span class="look__num" aria-hidden="true">02</span><span><span class="look__name">Emerald Hour</span><span class="look__tag">Bridal · Traditional</span></span></figcaption>
+              </figure>
+            </li>
+            <li class="look">
+              <figure>
+                <div class="look__media">
+                  <img loading="lazy" decoding="async" width="1600" height="1067"
+                       src="https://images.pexels.com/photos/14826512/pexels-photo-14826512.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900"
+                       srcset="https://images.pexels.com/photos/14826512/pexels-photo-14826512.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/14826512/pexels-photo-14826512.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720 720w, https://images.pexels.com/photos/14826512/pexels-photo-14826512.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/14826512/pexels-photo-14826512.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+                       sizes="(min-width: 1024px) 28vw, (min-width: 640px) 40vw, 68vw"
+                       alt="Close-up of a bride in red with a gold maang tikka and nose ring, eyes lowered" style="object-position:50% 45%">
+                </div>
+                <figcaption><span class="look__num" aria-hidden="true">03</span><span><span class="look__name">The Red Detail</span><span class="look__tag">Bridal · Classic red</span></span></figcaption>
+              </figure>
+            </li>
+            <li class="look">
+              <figure>
+                <div class="look__media">
+                  <img loading="lazy" decoding="async" width="1600" height="2400"
+                       src="https://images.pexels.com/photos/12962581/pexels-photo-12962581.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900"
+                       srcset="https://images.pexels.com/photos/12962581/pexels-photo-12962581.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/12962581/pexels-photo-12962581.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720 720w, https://images.pexels.com/photos/12962581/pexels-photo-12962581.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/12962581/pexels-photo-12962581.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+                       sizes="(min-width: 1024px) 28vw, (min-width: 640px) 40vw, 68vw"
+                       alt="South Asian bride in a red and gold lehenga posing with one arm raised">
+                </div>
+                <figcaption><span class="look__num" aria-hidden="true">04</span><span><span class="look__name">The Bridal Portrait</span><span class="look__tag">Bridal · Red &amp; gold</span></span></figcaption>
+              </figure>
+            </li>
+            <li class="look">
+              <figure>
+                <div class="look__media">
+                  <img loading="lazy" decoding="async" width="1600" height="2399"
+                       src="https://images.pexels.com/photos/32107217/pexels-photo-32107217.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900"
+                       srcset="https://images.pexels.com/photos/32107217/pexels-photo-32107217.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/32107217/pexels-photo-32107217.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720 720w, https://images.pexels.com/photos/32107217/pexels-photo-32107217.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/32107217/pexels-photo-32107217.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+                       sizes="(min-width: 1024px) 28vw, (min-width: 640px) 40vw, 68vw"
+                       alt="South Asian bride in a rust-orange and black embroidered lehenga, looking down while adjusting her earring">
+                </div>
+                <figcaption><span class="look__num" aria-hidden="true">05</span><span><span class="look__name">The Walima Edit</span><span class="look__tag">Bridal · Rust &amp; black</span></span></figcaption>
+              </figure>
+            </li>
+            <li class="look">
+              <figure>
+                <div class="look__media">
+                  <img loading="lazy" decoding="async" width="1600" height="2400"
+                       src="https://images.pexels.com/photos/15026766/pexels-photo-15026766.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900"
+                       srcset="https://images.pexels.com/photos/15026766/pexels-photo-15026766.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/15026766/pexels-photo-15026766.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720 720w, https://images.pexels.com/photos/15026766/pexels-photo-15026766.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/15026766/pexels-photo-15026766.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+                       sizes="(min-width: 1024px) 28vw, (min-width: 640px) 40vw, 68vw"
+                       alt="South Asian bride in a blush lehenga with fresh flowers in her hair, smiling in a sunlit courtyard">
+                </div>
+                <figcaption><span class="look__num" aria-hidden="true">06</span><span><span class="look__name">In Full Bloom</span><span class="look__tag">Nikkah · Soft pink</span></span></figcaption>
+              </figure>
+            </li>
+            <li class="look">
+              <figure>
+                <div class="look__media">
+                  <img loading="lazy" decoding="async" width="1600" height="2400"
+                       src="https://images.pexels.com/photos/27443859/pexels-photo-27443859.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900"
+                       srcset="https://images.pexels.com/photos/27443859/pexels-photo-27443859.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/27443859/pexels-photo-27443859.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720 720w, https://images.pexels.com/photos/27443859/pexels-photo-27443859.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960 960w, https://images.pexels.com/photos/27443859/pexels-photo-27443859.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+                       sizes="(min-width: 1024px) 28vw, (min-width: 640px) 40vw, 68vw"
+                       alt="Bride in a red sari standing in a garden at dusk">
+                </div>
+                <figcaption><span class="look__num" aria-hidden="true">07</span><span><span class="look__name">After Dark</span><span class="look__tag">Bridal · Outdoor</span></span></figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="gallery__foot">
+          <span class="gallery__hint" data-gallery-hint>Swipe to see all seven looks</span>
+          <div class="gallery__progress" aria-hidden="true"><span data-gallery-bar></span></div>
+          <span class="gallery__count" aria-hidden="true"><b data-gallery-count>01</b> / 07</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────  TESTIMONIAL  ───────────────────────── -->
+    <section class="voice" aria-labelledby="voice-title">
+      <div class="voice__inner container">
+        <div class="voice__aside">
+          <p class="eyebrow" data-reveal>04 — In their words</p>
+          <figure class="voice__portrait" data-reveal>
+            <img loading="lazy" decoding="async" width="1600" height="2397"
+                 src="https://images.pexels.com/photos/22940869/pexels-photo-22940869.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700"
+                 srcset="https://images.pexels.com/photos/22940869/pexels-photo-22940869.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/22940869/pexels-photo-22940869.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700 700w"
+                 sizes="(max-width: 1023px) 130px, 22vw"
+                 alt="South Asian bride in an ivory and gold hijab and outfit, smiling with henna-decorated hands">
+            <figcaption>The Nikkah morning <span>·</span> Ivory &amp; gold</figcaption>
+          </figure>
+        </div>
+
+        <div class="voice__content">
+          <figure class="voice__quote">
+            <blockquote id="voice-title" data-reveal>
+              <p>“Meri shaadi ke din Noor Studio ne jo look banaya, <em>woh maine socha bhi nahi tha.</em> Makeup bilkul meri skin jaisa lag raha tha — halka, saaf aur shaam ke aakhri dance tak fresh. Trial mein team ne har cheez samjhi, phir us din sirf mujhe sambhala. Gujranwala mein aisa calm experience milna waqai aasaan nahi.”</p>
+            </blockquote>
+            <figcaption class="voice__by" data-reveal>
+              <span class="voice__rule" aria-hidden="true"></span>
+              <cite>Mariam K.</cite>
+              <span>Bride, Gujranwala</span>
+              <small>Sample client note · Placeholder</small>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────  VISIT & BOOKING  ───────────────────────── -->
+    <section class="visit section" id="visit" aria-labelledby="visit-title">
+      <div class="container">
+        <div class="visit__head">
+          <div>
+            <p class="eyebrow" data-reveal>05 — Visit &amp; booking</p>
+            <h2 class="h2 lines" id="visit-title">
+              <span class="line"><span>Come sit</span></span>
+              <span class="line"><span><em>with us.</em></span></span>
+            </h2>
+          </div>
+          <p class="lead" data-reveal>Saturday fills first. Call or message with your date and occasion, and we will take it from there.</p>
+        </div>
+
+        <div class="visit__grid">
+          <div class="visit__info">
+            <div class="visit__block" data-reveal>
+              <p class="visit__label">Studio</p>
+              <address class="visit__address">Satpura Road,<br>Gujranwala, Punjab, Pakistan</address>
+              <a class="inline-link" href="https://www.google.com/maps/search/?api=1&amp;query=Satpura+Road+Gujranwala" target="_blank" rel="noopener">Open in Maps <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+
+            <div class="visit__block" data-reveal>
+              <p class="visit__label">Hours</p>
+              <dl class="hours">
+                <div><dt>Monday</dt><dd>Closed</dd></div>
+                <div><dt>Tuesday – Thursday</dt><dd>11:00 – 20:00</dd></div>
+                <div><dt>Friday</dt><dd>14:00 – 21:00</dd></div>
+                <div><dt>Saturday</dt><dd>10:00 – 21:00</dd></div>
+                <div><dt>Sunday</dt><dd>By appointment</dd></div>
+              </dl>
+            </div>
+
+            <div class="visit__block" data-reveal>
+              <p class="visit__label">Call or WhatsApp</p>
+              <a class="visit__phone" href="tel:+923000000000">0300 000 0000</a>
+              <p class="visit__small">Walk-ins are welcome when a chair is free. Bridal, makeup and skin appointments are by reservation. The number, address and hours are placeholders for this sample.</p>
+            </div>
+          </div>
+
+          <aside class="booking" aria-labelledby="booking-title" data-reveal>
+            <p class="eyebrow eyebrow--light">Bridal season · Now booking</p>
+            <h3 class="booking__title" id="booking-title">Reserve <em>your chair.</em></h3>
+            <p class="booking__text">Tell us the date, the occasion and the look you have in mind. We will guide you through the rest.</p>
+
+            <ol class="booking__steps">
+              <li><span aria-hidden="true">01</span><p><strong>Call or WhatsApp</strong> with your date and service.</p></li>
+              <li><span aria-hidden="true">02</span><p><strong>Complimentary consultation</strong> to plan your look, products and timing.</p></li>
+              <li><span aria-hidden="true">03</span><p><strong>Confirm your slot.</strong> We hold bridal dates with a small advance.</p></li>
+            </ol>
+
+            <a class="btn btn--light booking__call" href="tel:+923000000000"><svg aria-hidden="true"><use href="#i-phone"/></svg> Call 0300 000 0000</a>
+            <a class="booking__wa" href="https://wa.me/923000000000" target="_blank" rel="noopener">Or message on WhatsApp <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <p class="booking__fine">Prices on this page are placeholders and start from rates. Your final quote is given after consultation.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─────────────────────────  FOOTER  ───────────────────────── -->
+  <footer class="site-footer">
+    <div class="site-footer__inner container">
+      <div class="site-footer__top">
+        <p class="eyebrow eyebrow--light">Noor Studio · Gujranwala</p>
+        <a class="site-footer__top-link" href="#top">Back to top <svg aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+
+      <p class="site-footer__wordmark" aria-hidden="true">Noor <em>Studio</em><svg><use href="#i-flower"/></svg></p>
+
+      <div class="site-footer__cols">
+        <div>
+          <p class="footer__label">Explore</p>
+          <a href="#services">Services</a>
+          <a href="#studio">The studio</a>
+          <a href="#lookbook">Lookbook</a>
+          <a href="#visit">Visit &amp; booking</a>
+        </div>
+        <div>
+          <p class="footer__label">Find us</p>
+          <p>Satpura Road,<br>Gujranwala, Punjab</p>
+          <a href="tel:+923000000000">0300 000 0000</a>
+        </div>
+        <div>
+          <p class="footer__label">Hours</p>
+          <p>Tue – Thu · 11:00 – 20:00<br>Fri · 14:00 – 21:00<br>Sat · 10:00 – 21:00<br>Sun · By appointment</p>
+        </div>
+        <div>
+          <p class="footer__label">A small note</p>
+          <p>Bridal consultations are complimentary. Walk-ins are welcome when a chair is free — ramps and valet are not available at this sample address.</p>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© 2026 Noor Studio · Sample website</p>
+        <p class="site-footer__credit">Sample page with real photos and placeholder details · Made by Clueact.ai</p>
+      </div>
     </div>
-    <div class="visit-card reveal">
-      <div class="vrow"><span>Phone</span><b>0300 000 0000</b></div>
-      <div class="vrow"><span>Address</span><b>Satpura Road, Gujranwala</b></div>
-      <div class="vrow"><span>Hours</span><b>Mon to Sun · 11 AM to 9 PM</b></div>
-      <div class="vrow"><span>Bridal</span><b>Book 3 weeks ahead</b></div>
-      <a class="btn" href="tel:03000000000">Call the studio</a>
-    </div>
-  </div>
-</section>
-</main>
+  </footer>
 
-<footer><div class="wrap foot">
-  <span>© Noor Studio · Gujranwala</span>
-  <span>Sample page with real photos and placeholder details · <a href="#top">Made by Clueact.ai</a></span>
-</div></footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-(function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!window.gsap || reduce){ document.querySelectorAll('.reveal').forEach(function(el){el.style.opacity=1;el.style.transform='none'}); return; }
-  gsap.registerPlugin(ScrollTrigger);
-
-  // nav
-  var nav = document.getElementById('nav');
-  window.addEventListener('scroll', function(){ nav.classList.toggle('scrolled', window.scrollY > 40); }, {passive:true});
-
-  // hero lines
-  gsap.utils.toArray('h1 .line span').forEach(function(s,i){
-    gsap.fromTo(s,{yPercent:112},{yPercent:0,duration:1.25,delay:.15+i*.12,ease:'power4.out'});
-  });
-  gsap.from('.hero-copy .eyebrow, .hero-copy .lead, .hero-act',{opacity:0,y:26,duration:1,stagger:.12,delay:.5,ease:'power3.out'});
-  gsap.fromTo('#heroPic',{clipPath:'inset(100% 0% 0% 0%)',scale:1.04},{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.5,delay:.2,ease:'power4.out'});
-  gsap.fromTo('#heroPic img',{scale:1.25},{scale:1.05,duration:1.8,delay:.2,ease:'power3.out'});
-  gsap.from('.hero-badge',{opacity:0,y:20,duration:.9,delay:1.1,ease:'power3.out'});
-  gsap.to('#heroPic img',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-
-  // reveal on scroll
-  gsap.utils.toArray('.reveal').forEach(function(el){
-    gsap.to(el,{opacity:1,y:0,duration:1.05,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
-  });
-
-  // story image parallax
-  gsap.to('#storyImg',{yPercent:-9,ease:'none',scrollTrigger:{trigger:'.story',start:'top bottom',end:'bottom top',scrub:true}});
-
-  // horizontal work scroll (desktop)
-  var track = document.getElementById('workTrack');
-  if(window.innerWidth > 980){
-    var dist = track.scrollWidth - window.innerWidth + 60;
-    gsap.to(track,{x:-dist,ease:'none',scrollTrigger:{trigger:'#work',start:'top top',end:'bottom bottom',pin:'.work-head',scrub:1,anticipatePin:1}});
-  }
-
-  // services peek preview
-  var peek = document.getElementById('peek'), peekImg = peek.querySelector('img');
-  if(window.innerWidth > 980){
-    document.querySelectorAll('.svc-row').forEach(function(row){
-      row.addEventListener('mouseenter', function(){ peekImg.src = row.dataset.img; peek.classList.add('on'); });
-      row.addEventListener('mouseleave', function(){ peek.classList.remove('on'); });
-      row.addEventListener('mousemove', function(e){
-        gsap.to(peek,{x:e.clientX,y:e.clientY,duration:.5,ease:'power3.out'});
-      });
-    });
-  }
-})();
-</script>
 </body>
 </html>
