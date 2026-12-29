@@ -1,0 +1,47 @@
+name: Publish site bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_url:
+        description: "Public URL of the site bundle (.tar.gz)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Unpack site bundle
+        env:
+          BUNDLE_URL: ${{ inputs.bundle_url }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-delay 3 "$BUNDLE_URL" -o /tmp/noor-site.tar.gz
+          echo "Bundle bytes: $(wc -c < /tmp/noor-site.tar.gz)"
+          mkdir -p /tmp/noor-site
+          tar -xzf /tmp/noor-site.tar.gz -C /tmp/noor-site
+          test -s /tmp/noor-site/index.html
+          cp -R /tmp/noor-site/. .
+          ls -la index.html styles.css main.js assets/fonts assets/vendor
+
+      - name: Commit site files to main
+        run: |
+          set -euo pipefail
+          git config user.name "Noor Studio Publisher"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html styles.css main.js assets .nojekyll README.md
+          if git diff --cached --quiet; then
+            echo "Site files already current."
+          else
+            git commit -m "Publish Noor Studio one-page site"
+            git push origin HEAD:main
+          fi
