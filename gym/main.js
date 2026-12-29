@@ -1,10 +1,11 @@
 /* ==========================================================================
    LOHA CrossFit & MMA — interactions and motion
-   Same motion system as the Noor Studio and Hayat Clinic pages, tuned for a
-   loud, high-contrast gym look.
-   - Respects prefers-reduced-motion
-   - Never blocks or hijacks native scroll
-   - All content stays visible if GSAP fails to load
+   - Header state and mobile menu work on their own.
+   - GSAP loads after the first paint (so it never delays the hero photo).
+   - The hero intro plays first; ScrollTrigger loads after it and drives the
+     scroll reveals, image masks, band parallax and the ticker.
+   - Respects prefers-reduced-motion, never blocks native scroll, and keeps
+     all content visible if a script fails to load.
    ========================================================================== */
 (function () {
   'use strict';
@@ -118,10 +119,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     GSAP motion
-     GSAP and ScrollTrigger are loaded after the first paint, so the hero
-     photo and text can show immediately. The motion system starts as soon
-     as both scripts are ready.
+     Motion bootstrap
      ------------------------------------------------------------------------ */
   if (prefersReduced) return;
 
@@ -134,163 +132,209 @@
     document.head.appendChild(s);
   });
 
-  const bootMotion = () => {
-    loadScript('assets/vendor/gsap.min.js')
-      .then(() => loadScript('assets/vendor/ScrollTrigger.min.js'))
-      .then(() => startMotion())
-      .catch(() => root.classList.remove('will-animate'));
+  const fail = () => root.classList.remove('will-animate');
+
+  // Two frames after the load event guarantee the first view has been painted
+  // (hero title and photo) before any motion script is fetched or evaluated.
+  const afterFirstPaint = (fn) => {
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => window.setTimeout(fn, 120));
+    });
   };
 
-  if (document.readyState === 'complete') window.setTimeout(bootMotion, 0);
-  else window.addEventListener('load', () => window.setTimeout(bootMotion, 0), { once: true });
+  const bootMotion = () => {
+    loadScript('assets/vendor/gsap.min.js')
+      .then(() => {
+        const heroDone = startHero();
+        return heroDone.then(() => loadScript('assets/vendor/ScrollTrigger.min.js'));
+      })
+      .then(() => startScroll())
+      .catch(fail);
+  };
 
-  function startMotion() {
-  const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
-  if (!hasGSAP) {
-    root.classList.remove('will-animate');
-    return;
-  }
+  if (document.readyState === 'complete') afterFirstPaint(bootMotion);
+  else window.addEventListener('load', () => afterFirstPaint(bootMotion), { once: true });
 
-  const gsap = window.gsap;
-  const ScrollTrigger = window.ScrollTrigger;
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.defaults({ overwrite: 'auto' });
+  /* Hero intro — GSAP core only ------------------------------------------- */
+  function startHero() {
+    if (typeof window.gsap === 'undefined') {
+      fail();
+      return Promise.resolve();
+    }
+    const gsap = window.gsap;
+    const hero = document.querySelector('.hero');
+    if (!hero) {
+      root.classList.remove('will-animate');
+      return Promise.resolve();
+    }
 
-  /* Hero intro ------------------------------------------------------------- */
-  const hero = document.querySelector('.hero');
-  if (hero) {
     const heroLines = gsap.utils.toArray('.hero__title .line > span');
     const heroFades = gsap.utils.toArray('.hero [data-hero="fade"]');
     const heroImg = hero.querySelector('.hero__figure img');
 
-    const tl = gsap.timeline({
-      defaults: { ease: 'power3.out' },
-      onComplete: () => root.classList.remove('will-animate')
-    });
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        root.classList.remove('will-animate');
+        resolve();
+      };
 
-    if (heroLines.length) {
-      gsap.set(heroLines, { y: 0, yPercent: 112 });
-      tl.to(heroLines, { yPercent: 0, duration: 1.05, ease: 'power4.out', stagger: 0.1 }, 0.05);
-    }
-    if (heroImg) {
-      tl.fromTo(heroImg, { scale: 1.08 }, { scale: 1, duration: 1.9, ease: 'power2.out' }, 0.05);
-    }
-    if (heroFades.length) {
-      tl.fromTo(heroFades, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.08, ease: 'power2.out' }, 0.35);
-    }
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: finish });
+
+      if (heroLines.length) {
+        gsap.set(heroLines, { y: 0, yPercent: 112 });
+        tl.to(heroLines, { yPercent: 0, duration: 1.05, ease: 'power4.out', stagger: 0.1 }, 0.05);
+      }
+      if (heroImg) {
+        tl.fromTo(heroImg, { scale: 1.08 }, { scale: 1, duration: 1.4, ease: 'power2.out' }, 0.05);
+      }
+      if (heroFades.length) {
+        tl.fromTo(heroFades, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.06, ease: 'power2.out' }, 0.35);
+      }
+
+      // Fallback in case a background tab or a stalled ticker pauses the timeline.
+      window.setTimeout(() => {
+        if (!settled) {
+          tl.progress(1);
+          finish();
+        }
+      }, 2600);
+    });
   }
 
-  /* Scroll-triggered line reveals ----------------------------------------- */
-  gsap.utils.toArray('.lines').forEach((heading) => {
-    if (heading.closest('.hero')) return;
-    const lines = heading.querySelectorAll('.line > span');
-    if (!lines.length) return;
-    gsap.set(lines, { yPercent: 112 });
-    ScrollTrigger.create({
-      trigger: heading,
-      start: 'top 86%',
-      once: true,
-      onEnter: () => {
-        gsap.to(lines, { yPercent: 0, duration: 1.05, ease: 'power4.out', stagger: 0.09 });
-      }
-    });
-  });
-
-  /* Scroll-triggered fades ------------------------------------------------- */
-  gsap.utils.toArray('[data-reveal]').forEach((el) => {
-    if (el.closest('.hero')) return;
-    gsap.set(el, { autoAlpha: 0, y: 20 });
-    ScrollTrigger.create({
-      trigger: el,
-      start: 'top 88%',
-      once: true,
-      onEnter: () => {
-        gsap.to(el, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out' });
-      }
-    });
-  });
-
-  gsap.utils.toArray('[data-reveal-group]').forEach((group) => {
-    const children = Array.from(group.children);
-    if (!children.length) return;
-    gsap.set(children, { autoAlpha: 0, y: 18 });
-    ScrollTrigger.create({
-      trigger: group,
-      start: 'top 88%',
-      once: true,
-      onEnter: () => {
-        gsap.to(children, { autoAlpha: 1, y: 0, duration: 0.85, ease: 'power3.out', stagger: 0.1 });
-      }
-    });
-  });
-
-  /* Image mask reveals ------------------------------------------------------ */
-  gsap.utils.toArray('[data-mask]').forEach((el) => {
-    gsap.set(el, { clipPath: 'inset(0 0 100% 0)' });
-    ScrollTrigger.create({
-      trigger: el,
-      start: 'top 90%',
-      once: true,
-      onEnter: () => {
-        gsap.to(el, { clipPath: 'inset(0 0 0% 0)', duration: 1.05, ease: 'power3.out' });
-      }
-    });
-  });
-
-  /* Responsive motion: parallax and ticker -------------------------------- */
-  const mm = gsap.matchMedia();
-
-  mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-    gsap.utils.toArray('[data-parallax]').forEach((el) => {
-      const amount = Math.min(Math.abs(parseFloat(el.dataset.parallax) || 5), 6);
-      const holder = el.closest('figure') || el.parentElement;
-      gsap.fromTo(el,
-        { yPercent: -amount, scale: 1.14 },
-        {
-          yPercent: amount,
-          scale: 1.14,
-          ease: 'none',
-          scrollTrigger: { trigger: holder, start: 'top bottom', end: 'bottom top', scrub: 0.6 }
-        }
-      );
-    });
-
-    const ghost = document.querySelector('.hero__ghost');
-    if (ghost) {
-      gsap.fromTo(ghost,
-        { yPercent: 10 },
-        {
-          yPercent: -6,
-          ease: 'none',
-          scrollTrigger: { trigger: ghost.closest('.hero'), start: 'top top', end: 'bottom top', scrub: 0.7 }
-        }
-      );
+  /* Scroll motion — GSAP + ScrollTrigger ----------------------------------- */
+  function startScroll() {
+    if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
+      fail();
+      return;
     }
-  });
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.defaults({ overwrite: 'auto' });
 
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const marquee = document.querySelector('.marquee');
-    const track = document.querySelector('.marquee__track');
-    if (!marquee || !track) return;
-
-    const tween = gsap.to(track, { xPercent: -50, duration: 36, ease: 'none', repeat: -1 });
-    const slow = () => tween.timeScale(0.3);
-    const normal = () => tween.timeScale(1);
-    marquee.addEventListener('pointerenter', slow);
-    marquee.addEventListener('pointerleave', normal);
-
-    return () => {
-      marquee.removeEventListener('pointerenter', slow);
-      marquee.removeEventListener('pointerleave', normal);
-      tween.kill();
+    const vh = window.innerHeight;
+    const alreadyInView = (el) => {
+      const first = typeof el.getBoundingClientRect === 'function' ? el : el[0];
+      return !!first && first.getBoundingClientRect().top < vh * 0.9;
     };
-  });
 
-  /* Keep trigger positions accurate after fonts and on full load ----------- */
-  const refresh = () => ScrollTrigger.refresh();
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => window.setTimeout(refresh, 60)).catch(() => {});
-  }
-  window.addEventListener('load', () => window.setTimeout(refresh, 80), { once: true });
+    // On-screen elements play straight away; everything below is set and
+    // released as it reaches the viewport.
+    const revealOnScroll = ({ el, trigger, from, to, onStart }) => {
+      if (alreadyInView(el)) {
+        if (onStart) onStart();
+        gsap.set(el, from);
+        gsap.to(el, { ...to, onComplete: () => gsap.set(el, { clearProps: 'transform,opacity,visibility,clipPath' }) });
+        return;
+      }
+      gsap.set(el, from);
+      ScrollTrigger.create({
+        trigger: trigger || el,
+        start: 'top 88%',
+        once: true,
+        onEnter: () => {
+          if (onStart) onStart();
+          gsap.to(el, { ...to, onComplete: () => gsap.set(el, { clearProps: 'transform,opacity,visibility,clipPath' }) });
+        }
+      });
+    };
+
+    // Line-by-line mask reveals for the big headings.
+    gsap.utils.toArray('.lines').forEach((heading) => {
+      if (heading.closest('.hero')) return;
+      const lines = heading.querySelectorAll('.line > span');
+      if (!lines.length) return;
+      revealOnScroll({
+        el: lines,
+        trigger: heading,
+        from: { yPercent: 112 },
+        to: { yPercent: 0, duration: 1.05, ease: 'power4.out', stagger: 0.09 }
+      });
+    });
+
+    // Soft fades for supporting copy and cards.
+    gsap.utils.toArray('[data-reveal]').forEach((el) => {
+      if (el.closest('.hero')) return;
+      revealOnScroll({ el, from: { autoAlpha: 0, y: 20 }, to: { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out' } });
+    });
+
+    gsap.utils.toArray('[data-reveal-group]').forEach((group) => {
+      if (group.closest('.hero')) return;
+      const children = Array.from(group.children);
+      if (!children.length) return;
+      revealOnScroll({
+        el: children,
+        trigger: group,
+        from: { autoAlpha: 0, y: 18 },
+        to: { autoAlpha: 1, y: 0, duration: 0.85, ease: 'power3.out', stagger: 0.1 }
+      });
+    });
+
+    // Photo masks: clip-path opens from the bottom edge.
+    gsap.utils.toArray('[data-mask]').forEach((el) => {
+      revealOnScroll({
+        el,
+        from: { clipPath: 'inset(0 0 100% 0)' },
+        to: { clipPath: 'inset(0 0 0% 0)', duration: 1.05, ease: 'power3.out' }
+      });
+    });
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.utils.toArray('[data-parallax]').forEach((el) => {
+        const amount = Math.min(Math.abs(parseFloat(el.dataset.parallax) || 5), 6);
+        const holder = el.closest('figure') || el.parentElement;
+        gsap.fromTo(el,
+          { yPercent: -amount, scale: 1.14 },
+          {
+            yPercent: amount,
+            scale: 1.14,
+            ease: 'none',
+            scrollTrigger: { trigger: holder, start: 'top bottom', end: 'bottom top', scrub: 0.6 }
+          }
+        );
+      });
+
+      const ghost = document.querySelector('.hero__ghost');
+      if (ghost) {
+        gsap.fromTo(ghost,
+          { yPercent: 10 },
+          {
+            yPercent: -6,
+            ease: 'none',
+            scrollTrigger: { trigger: ghost.closest('.hero'), start: 'top top', end: 'bottom top', scrub: 0.7 }
+          }
+        );
+      }
+    });
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const marquee = document.querySelector('.marquee');
+      const track = document.querySelector('.marquee__track');
+      if (!marquee || !track) return;
+
+      const tween = gsap.to(track, { xPercent: -50, duration: 36, ease: 'none', repeat: -1 });
+      const slow = () => tween.timeScale(0.3);
+      const normal = () => tween.timeScale(1);
+      marquee.addEventListener('pointerenter', slow);
+      marquee.addEventListener('pointerleave', normal);
+
+      return () => {
+        marquee.removeEventListener('pointerenter', slow);
+        marquee.removeEventListener('pointerleave', normal);
+        tween.kill();
+      };
+    });
+
+    const refresh = () => ScrollTrigger.refresh();
+    refresh();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => window.setTimeout(refresh, 60)).catch(() => {});
+    }
+    window.setTimeout(refresh, 400);
   }
 })();

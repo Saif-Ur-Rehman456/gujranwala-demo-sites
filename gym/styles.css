@@ -132,7 +132,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .eyebrow span { opacity: .55; }
 .section--light .eyebrow { color: var(--ink); }
-.eyebrow--lime { color: var(--lime); }
+.eyebrow--lime,
+.section--light .join .eyebrow { color: var(--lime); }
 
 .display {
   font-family: var(--font-display);
