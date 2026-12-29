@@ -1,0 +1,34 @@
+name: Publish clinic demo
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-clinic.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-clinic
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and unpack clinic bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/clinic-bundle.tar.gz "https://tmpfiles.org/dl/1798573844.b0f6fe095166541b/wZAQpfHlAl0Z/clinic-bundle.tar.gz"
+          echo "b749d8124d27ff00e56cab39c4c27b94  /tmp/clinic-bundle.tar.gz" | md5sum -c -
+          tar -tzf /tmp/clinic-bundle.tar.gz
+          tar -xzf /tmp/clinic-bundle.tar.gz -C .
+          ls -la clinic clinic/assets/fonts clinic/assets/vendor
+      - name: Commit clinic folder only
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clinic
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Add Hayat Dental and Skin Clinic demo page under /clinic/"
+          git push origin HEAD:main
